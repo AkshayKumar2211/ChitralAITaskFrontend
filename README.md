@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chitralaifrontend
 
-## Getting Started
+A Next.js + TypeScript frontend for the Chitrala AI project.
 
-First, run the development server:
+## Quick start
+
+Prerequisites:
+- Node.js 18+ (or a recent LTS)
+- npm (or pnpm/yarn)
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build for production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the linter:
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000 in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Top-level files and folders (key items):
 
-## Deploy on Vercel
+- `app/` — Next.js App Router pages and layouts.
+	- `app/page.tsx` — main landing page.
+	- `app/layout.tsx` — root layout used across pages.
+	- `app/globals.css` — global styles.
+	- `app/analyze/[jdId]/page.tsx` — analyze page for a JD id.
+	- `app/jds/` — JD listing, create, and edit pages.
+	- `app/resumes/` — resume listing and edit pages.
+- `src/components/` — UI components (`AppShell.tsx`, `Button.tsx`, `Header.tsx`, etc.).
+- `src/lib/` — shared library code (`api.ts`, `types.ts`).
+- `public/` — static assets.
+- `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs` — project config files.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project uses Next.js (App Router), React, TypeScript, Tailwind CSS, and SWR for data fetching.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts (from package.json)
+
+- `dev`: starts the dev server (`next dev`).
+- `build`: build the production bundle (`next build`).
+- `start`: start the production server (`next start`).
+- `lint`: run ESLint.
+
+## Notes for contributors
+
+- Add environment variables in a `.env.local` file at the project root as needed by `src/lib/api.ts` or other libs.
+- Follow the existing component and folder conventions under `src/components` and `app/`.
+
+## Where to look next
+
+- UI components: `src/components`.
+- API helpers and types: `src/lib`.
+- Page layouts and routes: `app/`.
+
+If you'd like, I can also:
+
+- add a short development setup script,
+- add example `.env.local` entries, or
+- run the linter and fix minor formatting issues.
+
